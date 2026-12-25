@@ -1,0 +1,184 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Facture{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+      :root {
+        --navbar-color: #146583;
+        --hero-color: #e9e8e2;
+        --main-color: #f4f4f2;
+        --textAndFooter-color: #333333;
+      }
+
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: var(--main-color);
+        color: var(--textAndFooter-color);
+        padding: 20px;
+      }
+
+      .father {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+
+      .main-content {
+        background-color: #ffffff;
+        min-width: 50%;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 4px 12px #33333344;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .title {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      table {
+        width: 100%;
+      }
+
+      .bold { font-weight: bold; }
+      .left { text-align: left; }
+      .right { text-align: right; }
+
+      .factureNumber {
+        background-color: var(--navbar-color);
+        color: var(--main-color);
+        font-size: 1.2rem;
+        border-radius: 7px;
+      }
+
+      .th-td-form th {
+        background-color: var(--navbar-color);
+        color: #ffffff;
+        border: 1px solid var(--textAndFooter-color);
+        border-radius: 6px;
+      }
+
+      .th-td-form td {
+        background-color: var(--hero-color);
+        border: 1px solid var(--navbar-color);
+        border-radius: 6px;
+      }
+
+      th, td { padding: 8px; }
+
+      .total-table {
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .total-table table { width: 30%; }
+
+      .inputs-forms {
+        background-color: #f3f1f3;
+        padding: 10px;
+        border-radius: 10px;
+        border: 3px dashed var(--navbar-color);
+      }
+
+      .inputs-forms h3 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      input {
+        padding: 7px;
+        border-radius: 5px;
+        border: 1px solid var(--textAndFooter-color);
+      }
+
+      button {
+        padding: 7px;
+        border-radius: 5px;
+        border: 1px solid var(--textAndFooter-color);
+        font-weight: bold;
+        background-color: var(--navbar-color);
+        color: #ffffff;
+      }
+
+      .F1 {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="father">
+      <div class="main-content">
+        <header>
+          <h1 class="title">GROUPE IPIRNET</h1>
+          <section>
+            <table>
+              <thead>
+                <tr>
+                  <th colspan="2" class="factureNumber">Facture N° : A005/2026</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="bold">
+                  <td class="left">Référence Client : Clt100</td>
+                  <td class="right">Date : 15/10/2025</td>
+                </tr>
+                <tr class="bold">
+                  <td class="left">Raison sociale : ATLAS COM</td>
+                  <td class="right">Responsable : Dr. Aziz</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </header>
+
+        <section class="inputs-forms">
+          <h3>Ajouter un nouveau produit :</h3>
+          <form class="F1" id="productForm">
+            <input type="text" id="ref" placeholder="Ref Prdt (ex : A700)" aria-label="Référence produit" required>
+            <input type="text" id="desig" placeholder="Désignation" aria-label="Désignation" required>
+            <input type="number" id="qte" min="1" placeholder="Qte" aria-label="Quantité" required>
+            <input type="number" id="PU" min="0" placeholder="PU (DH)" aria-label="Prix unitaire" required>
+            <button type="submit" id="addbtn">Ajouter</button>
+          </form>
+        </section>
+
+        <main>
+          <table class="th-td-form">
+            <thead>
+              <tr>
+                <th style="width: 18%">Ref Prdt</th>
+                <th style="width: 38%">Désignation</th>
+                <th style="width: 12%">Qte</th>
+                <th style="width: 16%">PU</th>
+                <th style="width: 16%">Montant</th>
+              </tr>
+            </thead>
+            <tbody id="bodyelement"></tbody>
+          </table>
+
+          <div class="total-table">
+            <table class="th-td-form">
+              <tr><th>Total HT</th><td id="totalHT"></td></tr>
+              <tr><th>TVA (20%)</th><td id="tva"></td></tr>
+              <tr><th>TTC</th><td id="ttc"></td></tr>
+            </table>
+          </div>
+        </main>
+      </div>
+    </div>
+{% endblock %}

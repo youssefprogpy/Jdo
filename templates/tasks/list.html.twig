@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+{% block title %} List tasks {% endblock %}
+{% block body %} 
+    <h1> Tasks List </h1>
+    <ul style="display: flex; gap: 2rem">
+        {% for task in tasks %}
+            <li> {{ task.title }}</li>
+            <form action="/tasks/{{task.id}}/delete" method="POST">
+                <button type="submit">Delete</button>
+            </form>
+            <form action="/tasks/{{task.id}}/update" method="GET">
+                <button type="submit">Update</button>
+            </form>
+        {% endfor %}
+    </ul>
+{% endblock %}
